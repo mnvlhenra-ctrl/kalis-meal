@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Kalis Meal</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="container navbar">
+
+            <div class="logo">
+
+                Kalis Meal
+
+            </div>
+
+            <nav>
+
+                <ul class="nav-links">
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="products.html">Products</a></li>
+
+                    <li><a href="gallery.html">Gallery</a></li>
+
+                    <li><a href="about.html">About</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                    <li><a href="calculator.html">Meal Calculator</a></li>
+
+                    <li><a href="login.html">Login</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ================= LOGIN ================= -->
+
+    <section class="auth-section">
+
+        <div class="container auth-container">
+
+            <div class="auth-card">
+
+                <h2>
+
+                    Welcome Back
+
+                </h2>
+
+                <p style="text-align:center; margin-bottom:30px;">
+
+                    Login to continue enjoying healthy meals.
+
+                </p>
+
+                <form id="loginForm">
+
+                    <label>Email Address</label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <label>Password</label>
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                    <button type="submit" class="btn">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+
+                    <p>
+
+                        Don't have an account?
+
+                    </p>
+
+                    <br>
+
+                    <a href="register.html">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Kalis Meal.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+    <!-- ================= LOGIN SCRIPT ================= -->
+
+    <script>
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", loginUser);
+
+        function loginUser(event) {
+
+            event.preventDefault();
+
+            var email =
+                document.getElementById("email").value;
+
+            var password =
+                document.getElementById("password").value;
+
+            fetch("http://localhost:3000/login", {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    email: email,
+
+                    password: password
+
+                })
+
+            })
+
+                .then(function (response) {
+
+                    return response.json();
+
+                })
+
+                .then(function (data) {
+
+                    alert(data.message);
+
+                    if (data.success) {
+
+                        window.location.href = "index.html";
+
+                    }
+
+                })
+
+                .catch(function (error) {
+
+                    console.log(error);
+
+                    alert("Login Failed.");
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
